@@ -8,9 +8,9 @@ import os
 
 
 # api configuration (gemini api)
-os.environ["GOOGLE_API_KEY"] = "your api here"
-genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
-
+# ✅ Access secret key from Streamlit secrets
+GOOGLE_API_KEY = st.secrets["api_keys"]["GOOGLE_API_KEY"]
+genai.configure(api_key=GOOGLE_API_KEY)
 # initialize text to speech engine
 tts_engine = pyttsx3.init()
 
